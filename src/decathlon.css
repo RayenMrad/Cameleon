@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Refonte visuelle « Decathlon » — chargée après index.css, elle reprend la main.
+   Deux mondes : atelier clair bleu Decathlon (chaussettes, accessoires)
+                 nuit technique orange (vélo gravel Van Rysel).
+   Photos réelles (galerie), vue 3D à reflets, boutons arrondis, titres sportifs.
+   ========================================================================== */
+
+/* ---- palettes ---- */
+:root,body[data-p]{--bg:#fff;--fg:#10131c;--mut:#5a6071;--card:#fff;--line:#e2e4ec;--acc:#3643ba;--acc2:#2a35a0;--on:#fff;--hi:#f3f4f9;--ink:#0e1538;--ink-fg:#e8ebff;--sale:#d92d20;--grad:linear-gradient(120deg,#3643ba,#4f62e6);color-scheme:light}
+body[data-p=velo]{--bg:#0c0f16;--fg:#f4f5f8;--mut:#9ba4b6;--card:#141924;--line:#262d3b;--acc:#ff6a2b;--acc2:#ff8a55;--on:#1b0a02;--hi:#1b2231;--ink:#06080c;--ink-fg:#e6e9f2;--sale:#ff6a5e;--grad:linear-gradient(120deg,#ff5a1f,#ff8a3d);color-scheme:dark}
+body.dark[data-p]{--bg:#0b1020;--fg:#eef1ff;--mut:#a3abc9;--card:#131a31;--line:#252e4e;--acc:#8f9bff;--acc2:#b3bbff;--on:#0a0f2a;--hi:#1a2342;--ink:#060914;--grad:linear-gradient(120deg,#8f9bff,#6fb7ff);color-scheme:dark}
+body.dark[data-p=velo]{--bg:#0c0f16;--fg:#f4f5f8;--mut:#9ba4b6;--card:#141924;--line:#262d3b;--acc:#ff6a2b;--acc2:#ff8a55;--on:#1b0a02;--hi:#1b2231;--ink:#06080c;--grad:linear-gradient(120deg,#ff5a1f,#ff8a3d)}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+
+/* ---- titres sportifs ---- */
+body h1,body h2,body .price,body .rsum .score,body .facts b{font-family:'Barlow Condensed','Archivo',Inter,sans-serif;text-transform:uppercase;font-weight:800;letter-spacing:.005em}
+body h1{font-size:clamp(2.3rem,5.2vw,3.8rem);line-height:.96;margin:6px 0 10px}
+body h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1}
+body[data-p=velo] h1{font-style:italic}
+body .price{font-size:2.8rem;text-transform:none;color:var(--fg)}
+.k{color:var(--acc);font-weight:700}
+body .facts b{font-size:1.9rem;color:var(--acc)}
+
+/* ---- bandeau + en-tête ---- */
+body .promo{background:var(--ink);color:var(--ink-fg);font-weight:600;letter-spacing:.03em}
+body .promo .tick span::before{color:var(--acc)}
+body header{background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 6px 20px -16px #0e153866}
+body header .w{padding-block:10px;gap:10px}
+body header b{font:800 1.7rem/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em;color:var(--fg);gap:10px;margin-right:auto}
+body header b::before{content:"C";width:34px;height:34px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font:800 1.3rem 'Barlow Condensed',sans-serif;transform:rotate(-6deg)}
+body header b::after{content:none}
+body header select,body header .w>button{border-radius:999px;background:var(--hi);border-color:transparent;font-weight:600}
+body header #cb{background:var(--acc);color:var(--on);border-color:var(--acc);font-weight:800}
+body header .w>button[aria-pressed=true],body header .w>button[aria-expanded=true]:not(#cb){background:var(--fg);color:var(--bg)}
+body button,body select{border-radius:999px}
+body .opt button,body .cfg button,body .keys *,body .card button{border-radius:12px}
+body .sw button{border-radius:50%}
+
+/* ---- sous-navigation ---- */
+body #sub{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body #sub button{font-weight:700;border-radius:0}
+body #sub button[aria-current=true]{color:var(--acc);border-bottom-color:var(--acc)}
+
+/* ---- galerie photos + onglets 3D ---- */
+body .stage,body[data-p] #main>section:first-of-type .stage{background:none;border:0;padding:0;border-radius:0}
+.media{display:grid;gap:12px}
+.media-tabs{display:flex;gap:4px;padding:4px;background:var(--hi);border-radius:999px;width:max-content;max-width:100%}
+.media-tabs button{border:0;background:transparent;min-height:38px;padding:6px 20px;font-weight:700;color:var(--mut)}
+.media-tabs button[aria-selected=true]{background:var(--card);color:var(--acc);box-shadow:0 2px 8px #0e153826}
+.gal-main{position:relative;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;place-items:center}
+.gal-main img{width:100%;height:100%;object-fit:contain;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.gal-main:hover img{transform:scale(1.07)}
+.gal-main:focus-visible{outline-offset:2px}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:#fffffff0;color:#10131c;border:1px solid #e2e4ec;font-size:1.6rem;line-height:1;box-shadow:0 6px 16px #0e153833;opacity:0;transition:opacity .2s}
+.gal-main:hover .gal-nav,.gal-main:focus-within .gal-nav{opacity:1}
+@media(hover:none){.gal-nav{opacity:1}}
+.gal-nav.prev{left:12px}.gal-nav.next{right:12px}
+.gal-count{position:absolute;right:12px;bottom:12px;background:#10131ccc;color:#fff;font:600 .75rem 'IBM Plex Mono',monospace;padding:4px 10px;border-radius:999px}
+.gal-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
+.gal-thumbs button{padding:0;min-height:0;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.gal-thumbs img{width:100%;height:100%;object-fit:contain}
+.gal-thumbs button[aria-current=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.accart{background:#fff;border:1px solid var(--line);border-radius:20px}
+
+/* ---- vue 3D ---- */
+body .stage .v3d{background:radial-gradient(circle at 50% 30%,#fff,var(--hi) 78%);border:1px solid var(--line);border-radius:20px;padding:14px}
+body[data-p=velo] .stage .v3d{background:radial-gradient(circle at 50% 30%,#2a3347,var(--card) 80%)}
+body.dark[data-p]:not([data-p=velo]) .stage .v3d{background:radial-gradient(circle at 50% 30%,#26335c,var(--card) 80%)}
+.v3d .k{position:absolute;left:18px;top:16px;z-index:1;background:var(--card);padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:.68rem}
+body .stage .tile{border-radius:16px;background:radial-gradient(circle at 50% 35%,#fff,var(--hi) 80%);border:1px solid var(--line);overflow:hidden}
+body[data-p=velo] .stage .tile{background:radial-gradient(circle at 50% 35%,#2a3347,var(--card) 85%)}
+
+/* ---- zone d'achat ---- */
+.buy .stock{color:#12875a;font-weight:700;font-size:.85rem;display:flex;gap:8px;align-items:center}
+.buy .stock::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 22%,transparent)}
+body .off{background:var(--sale);color:#fff;font-weight:800;padding:3px 10px;border-radius:6px;font-size:.9rem}
+body .pay{border-radius:14px;border:1px solid var(--line);background:var(--hi)}
+body .buy .row button{border-radius:12px;min-width:52px;font-weight:700}
+body .buy .row button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc);box-shadow:none}
+body .cta{width:100%;min-height:56px;border-radius:999px;font:800 1.05rem 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:var(--on);border-color:var(--acc);box-shadow:0 12px 24px -12px var(--acc)}
+body .cta:hover:not(:disabled){background:var(--acc2);border-color:var(--acc2)}
+body .cta:disabled{box-shadow:none;background:var(--hi);color:var(--mut);border-color:var(--line)}
+body .minitrust div{border-radius:14px;background:var(--hi);border:0}
+body .assure li::marker{color:var(--acc)}
+
+/* ---- cartes produit (catalogue, suggestions) ---- */
+body .prod .pic{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0;overflow:hidden;position:relative}
+body .prod .pic img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+body .prod:hover .pic img{transform:scale(1.08)}
+body .prod .pic svg{padding:20px}
+body .prod:hover .pic{box-shadow:0 0 0 2px var(--acc),0 22px 40px -18px color-mix(in srgb,var(--acc) 50%,transparent)}
+body .prod .badge{position:absolute;left:10px;top:10px;background:var(--acc);color:var(--on);font:700 .72rem Inter,sans-serif;padding:3px 10px;border-radius:999px}
+body .prod .badge.sale{background:var(--sale);color:#fff}
+body .prod .tag{font:800 1.5rem 'Barlow Condensed',sans-serif}
+body .prod .swatch{border:1px solid var(--line)}
+body .prod:hover button{background:var(--acc);color:var(--on);border-color:var(--acc)}
+
+/* ---- pied de page ---- */
+body footer.w{max-width:none;background:var(--ink);color:var(--ink-fg);margin-top:40px}
+body footer .fgrid,body footer .fnote{max-width:1160px}
+body footer .fgrid .logo{font-family:'Barlow Condensed',sans-serif;font-size:1.7rem}
+
+/* ---- contraste fort : doit rester le dernier mot ---- */
+body.contrast,body.contrast[data-p],body.contrast[data-p=velo]{--bg:#000;--fg:#fff;--mut:#fff;--card:#000;--line:#fff;--acc:#ffe600;--acc2:#ffe600;--on:#000;--hi:#000;--ink:#000;--ink-fg:#fff;--sale:#ffe600;--grad:linear-gradient(#ffe600,#ffe600);color-scheme:dark}
+body.contrast .gal-main,body.contrast .gal-thumbs button,body.contrast .prod .pic{border-color:#fff}
+body.contrast .stage .v3d,body.contrast .stage .tile{background:#000}
+@media(prefers-reduced-motion:reduce){.gal-main img,.prod .pic img{transition:none!important}.prod:hover .pic img,.gal-main:hover img{transform:none}}

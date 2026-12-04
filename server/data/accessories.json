@@ -1,0 +1,5 @@
+[
+  { "id": "bd", "type": "Accessoires", "color": "noir", "name": "Bidon 750 ml", "price": 6, "demo": true },
+  { "id": "cq", "type": "Accessoires", "color": "blanc", "name": "Casque vélo", "price": 45, "demo": true },
+  { "id": "sd", "type": "Accessoires", "color": "noir", "name": "Sacoche de selle", "price": 35, "demo": true }
+]
